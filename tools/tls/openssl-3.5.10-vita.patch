@@ -1,0 +1,192 @@
+--- /dev/null
++++ b/Configurations/99-vita.conf
+@@ -0,0 +1,19 @@
++# SPDX-License-Identifier: Apache-2.0
++# Vita target adapted from SonicMastr/vita-openssl3 (3.0.3 Vita port).
++# Keep pthreads: VUD performs transfers on worker threads.
++my %targets = (
++    "vita-cross" => {
++        inherit_from => [ "BASE_unix" ],
++        AR => "arm-vita-eabi-ar",
++        CC => "arm-vita-eabi-gcc",
++        CXX => "arm-vita-eabi-g++",
++        RANLIB => "arm-vita-eabi-ranlib",
++        CFLAGS => picker(default => "-Wall", debug => "-O0 -g", release => "-O2"),
++        cflags => add("-std=gnu11", threads("-pthread")),
++        cxxflags => combine("-std=c++11", threads("-pthread")),
++        lib_cppflags => "-DOPENSSL_NO_UI_CONSOLE -DOPENSSL_USE_IPV6=0",
++        ex_libs => add(threads("-pthread"), "-lSceLibKernel_stub"),
++        bn_ops => "BN_LLONG",
++        thread_scheme => "pthreads",
++    },
++);
+--- a/include/internal/sockets.h
++++ b/include/internal/sockets.h
+@@ -17,7 +17,7 @@
+ #if defined(OPENSSL_SYS_VXWORKS) || defined(OPENSSL_SYS_UEFI)
+ #define NO_SYS_PARAM_H
+ #endif
+-#ifdef WIN32
++#if defined(WIN32) || defined(__vita__)
+ #define NO_SYS_UN_H
+ #endif
+ #ifdef OPENSSL_SYS_VMS
+@@ -125,7 +125,9 @@
+ #endif
+ 
+ #ifndef VMS
++#ifndef __vita__
+ #include <sys/ioctl.h>
++#endif
+ #else
+ #if !defined(TCPIP_TYPE_SOCKETSHR) && defined(__VMS_VER) && (__VMS_VER > 70000000)
+ /* ioctl is only in VMS > 7.0 and when socketshr is not used */
+@@ -190,6 +192,12 @@
+ #define closesocket(s) close(s)
+ #define readsocket(s, b, n) read((s), (b), (n))
+ #define writesocket(s, b, n) write((s), (char *)(b), (n))
++#elif defined(__vita__)
++/* Vita uses socket options for nonblocking; arbitrary ioctl is unsupported. */
++#define ioctlsocket(a, b, c) (errno = ENOTSUP, -1)
++#define closesocket(s) close(s)
++#define readsocket(s, b, n) recv((s), (b), (n), 0)
++#define writesocket(s, b, n) send((s), (b), (n), 0)
+ #elif defined(OPENSSL_SYS_TANDEM)
+ #define readsocket(s, b, n) read((s), (b), (n))
+ #define writesocket(s, b, n) write((s), (b), (n))
+--- a/crypto/bio/bio_sock.c
++++ b/crypto/bio/bio_sock.c
+@@ -40,6 +40,9 @@
+ #endif
+ #endif
+ #include "internal/sockets.h" /* for openssl_fdset() */
++#ifdef __vita__
++#include <psp2/net/net.h>
++#endif
+ 
+ #ifndef OPENSSL_NO_DEPRECATED_1_1_0
+ int BIO_get_host_ip(const char *str, unsigned char *ip)
+@@ -356,7 +359,11 @@
+     int l;
+ 
+     l = mode;
+-#ifdef FIONBIO
++#if defined(__vita__)
++    ret = setsockopt(s, SOL_SOCKET, SCE_NET_SO_NBIO, &l, sizeof(l));
++    if (ret < 0)
++        ERR_raise_data(ERR_LIB_SYS, get_last_socket_error(), "calling setsockopt()");
++#elif defined(FIONBIO)
+     l = mode;
+ 
+     ret = BIO_socket_ioctl(s, FIONBIO, &l);
+--- a/crypto/bio/bio_addr.c
++++ b/crypto/bio/bio_addr.c
+@@ -855,8 +855,8 @@
+                  * anyway [above getaddrinfo/gai_strerror is]. We just let
+                  * system administrator figure this out...
+                  */
+-#if defined(OPENSSL_SYS_VXWORKS)
+-                /* h_errno doesn't exist on VxWorks */
++#if defined(OPENSSL_SYS_VXWORKS) || defined(__vita__)
++                /* h_errno is not guaranteed on VxWorks/Vita. */
+                 ERR_raise_data(ERR_LIB_SYS, 1000,
+                     "calling gethostbyname()");
+ #else
+--- a/crypto/bio/bss_log.c
++++ b/crypto/bio/bss_log.c
+@@ -41,7 +41,7 @@
+ #endif /* __INITIAL_POINTER_SIZE == 64 */
+ #endif /* __INITIAL_POINTER_SIZE && defined \
+         * _ANSI_C_SOURCE */
+-#elif defined(__DJGPP__) && defined(OPENSSL_NO_SOCK)
++#elif (defined(__DJGPP__) && defined(OPENSSL_NO_SOCK)) || defined(__vita__)
+ #define NO_SYSLOG
+ #elif (!defined(MSDOS) || defined(WATT32)) && !defined(OPENSSL_SYS_VXWORKS) && !defined(NO_SYSLOG)
+ #include <syslog.h>
+--- a/crypto/uid.c
++++ b/crypto/uid.c
+@@ -10,7 +10,7 @@
+ #include <openssl/crypto.h>
+ #include <openssl/opensslconf.h>
+ 
+-#if defined(OPENSSL_SYS_WIN32) || defined(OPENSSL_SYS_VXWORKS) || defined(OPENSSL_SYS_UEFI) || defined(__wasi__)
++#if defined(OPENSSL_SYS_WIN32) || defined(OPENSSL_SYS_VXWORKS) || defined(OPENSSL_SYS_UEFI) || defined(__wasi__) || defined(__vita__)
+ 
+ int OPENSSL_issetugid(void)
+ {
+--- a/crypto/rand/rand_egd.c
++++ b/crypto/rand/rand_egd.c
+@@ -17,7 +17,7 @@
+  * Query an EGD
+  */
+ 
+-#if defined(OPENSSL_SYS_WIN32) || defined(OPENSSL_SYS_VMS) || defined(OPENSSL_SYS_MSDOS) || defined(OPENSSL_SYS_VXWORKS) || defined(OPENSSL_SYS_VOS) || defined(OPENSSL_SYS_UEFI)
++#if defined(OPENSSL_SYS_WIN32) || defined(OPENSSL_SYS_VMS) || defined(OPENSSL_SYS_MSDOS) || defined(OPENSSL_SYS_VXWORKS) || defined(OPENSSL_SYS_VOS) || defined(OPENSSL_SYS_UEFI) || defined(__vita__)
+ int RAND_query_egd_bytes(const char *path, unsigned char *buf, int bytes)
+ {
+     return -1;
+--- a/apps/include/http_server.h
++++ b/apps/include/http_server.h
+@@ -14,7 +14,7 @@
+ #include "log.h"
+ 
+ #ifndef HAVE_FORK
+-#if defined(OPENSSL_SYS_VMS) || defined(OPENSSL_SYS_WINDOWS)
++#if defined(OPENSSL_SYS_VMS) || defined(OPENSSL_SYS_WINDOWS) || defined(__vita__)
+ #define HAVE_FORK 0
+ #else
+ #define HAVE_FORK 1
+--- a/providers/implementations/rands/seeding/rand_unix.c
++++ b/providers/implementations/rands/seeding/rand_unix.c
+@@ -20,6 +20,9 @@
+ #include "internal/dso.h"
+ #include "internal/nelem.h"
+ #include "prov/seeding.h"
++#ifdef __vita__
++#include <psp2/kernel/rng.h>
++#endif
+ 
+ #ifndef OPENSSL_SYS_UEFI
+ #ifdef __linux
+@@ -329,6 +332,20 @@
+  */
+ static ssize_t syscall_random(void *buf, size_t buflen)
+ {
++#ifdef __vita__
++    /* Vita kernel RNG accepts at most 64 bytes per invocation.
++     * Return only successful bytes; the caller collects the remainder.
++     * Failure is fatal to seeding, never substitute a clock or fake entropy. */
++    size_t chunk = buflen > 64 ? 64 : buflen;
++    if (chunk == 0)
++        return 0;
++    if (sceKernelGetRandomNumber(buf, (SceSize)chunk) != 0) {
++        OPENSSL_cleanse(buf, chunk);
++        errno = EIO;
++        return -1;
++    }
++    return (ssize_t)chunk;
++#else
+     /*
+      * Note: 'buflen' equals the size of the buffer which is used by the
+      * get_entropy() callback of the RAND_DRBG. It is roughly bounded by
+@@ -402,6 +419,7 @@
+     errno = ENOSYS;
+     return -1;
+ #endif
++#endif /* __vita__ */
+ }
+ #endif /* defined(OPENSSL_RAND_SEED_GETRANDOM) */
+ 
+--- a/crypto/mem.c
++++ b/crypto/mem.c
+@@ -251,7 +251,9 @@
+ 
+     /* Allow non-malloc() allocations as long as no malloc_impl is provided. */
+     if (malloc_impl == CRYPTO_malloc) {
+-#if defined(_BSD_SOURCE) || (defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 200112L)
++#if defined(__vita__)
++        /* Vita newlib lacks posix_memalign. Use OpenSSL's portable path below. */
++#elif defined(_BSD_SOURCE) || (defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 200112L)
+         if (posix_memalign(&ret, alignment, num))
+             return NULL;
+         *freeptr = ret;

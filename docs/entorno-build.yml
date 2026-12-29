@@ -1,0 +1,44 @@
+name: Private OpenSSL 3.5 Vita migration
+on:
+  push:
+    branches: [experiment/openssl35-vita]
+    paths: ['tools/tls/**', 'experimental/scepaf/CMakeLists.txt', '.github/workflows/openssl35-vita-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tls35:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    container: vitasdk/vitasdk@sha256:c09e4feba9e481f5c51ed6b1f1de4e6596c183a187aebc65ba3779102cc4290f
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: openssl/openssl
+          ref: 938b2b47eb2a7c2d12fd0f23aa14b560249883ca
+          path: openssl-src
+      - uses: actions/checkout@v4
+        with:
+          repository: curl/curl
+          ref: 400fffa90f30c7a2dc762fa33009d24851bd2016
+          path: curl-src
+      - uses: actions/checkout@v4
+        with:
+          repository: libarchive/libarchive
+          ref: 03036ffa409a2aa1c5bbad35be2202641a040fda
+          path: libarchive-src
+      - uses: actions/checkout@v4
+        with:
+          repository: WolffsRoom/FileManager
+          ref: a7625b4d1a9b4ae553ec1eb530f3d1d0e5ee55d8
+          path: paf-reference
+      - name: Build and verify isolated TLS3 candidate
+        shell: bash
+        run: bash tools/tls/build-openssl35.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PRIVATE-VUD09-OpenSSL35-candidate
+          path: build-paf/VUD09-1.0.vpk
+          if-no-files-found: error
+          retention-days: 7

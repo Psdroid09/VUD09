@@ -1,0 +1,65 @@
+cmake_minimum_required(VERSION 3.16)
+set(CMAKE_TOOLCHAIN_FILE "$ENV{VITASDK}/share/vita.toolchain.cmake" CACHE PATH "Vita toolchain")
+project(VUDNative C CXX ASM)
+include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
+set(CMAKE_CXX_STANDARD 11)
+set(PAF_REFERENCE "" CACHE PATH "Pinned FileManager source root")
+if(NOT EXISTS "${PAF_REFERENCE}/paf/nids/ScePaf.yml")
+ message(FATAL_ERROR "PAF_REFERENCE is required")
+endif()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(stubs "${CMAKE_BINARY_DIR}/paf_stubs")
+if(NOT EXISTS "${stubs}/CMakeLists.txt")
+ execute_process(COMMAND vita-libs-gen -c "${PAF_REFERENCE}/paf/nids/ScePaf.yml" "${PAF_REFERENCE}/paf/nids/SceCommonGuiDialog.yml" "${stubs}" RESULT_VARIABLE rc)
+ if(NOT rc EQUAL 0)
+  message(FATAL_ERROR "PAF stubs generation failed")
+ endif()
+endif()
+add_subdirectory("${stubs}" "${CMAKE_BINARY_DIR}/stub-build" EXCLUDE_FROM_ALL)
+set(rco "${CMAKE_BINARY_DIR}/vud_native.rco")
+set(hdr "${CMAKE_BINARY_DIR}/vud_ui.h")
+add_custom_command(OUTPUT "${rco}" "${hdr}"
+ COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/ui.xml" "${CMAKE_BINARY_DIR}/ui.xml"
+ COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/make_skin.py" "${CMAKE_BINARY_DIR}/skin"
+ COMMAND ${Python3_EXECUTABLE} "${PAF_REFERENCE}/tools/rcoc.py" compile "${CMAKE_BINARY_DIR}/ui.xml" -o "${rco}" -x "${hdr}"
+ DEPENDS ui.xml make_skin.py VERBATIM)
+add_custom_target(vud_rco DEPENDS "${rco}" "${hdr}")
+set(ENV{PKG_CONFIG_PATH} "$ENV{PKG_CONFIG_PATH}:$ENV{VITASDK}/arm-vita-eabi/lib/pkgconfig")
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(CURL REQUIRED libcurl)
+set(CORE "${CMAKE_CURRENT_SOURCE_DIR}/../../src")
+pkg_check_modules(ARCHIVE REQUIRED libarchive)
+add_executable(vud_native main.cpp inbox_bridge.c extract.c vpk_install.c avatar_decode.c qr_camera.c qr_decode.c quirc/lib/quirc.c quirc/lib/decode.c quirc/lib/identify.c quirc/lib/version_db.c "${CORE}/download.c" "${CORE}/folder_tree.c")
+set_property(TARGET vud_native PROPERTY C_STANDARD 11)
+target_include_directories(vud_native PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/quirc/lib" "${CORE}" ${CURL_INCLUDE_DIRS} ${ARCHIVE_INCLUDE_DIRS})
+target_link_directories(vud_native PRIVATE ${CURL_STATIC_LIBRARY_DIRS} ${ARCHIVE_STATIC_LIBRARY_DIRS})
+add_dependencies(vud_native vud_rco)
+target_include_directories(vud_native PRIVATE "${CMAKE_BINARY_DIR}" "${PAF_REFERENCE}/paf" "${PAF_REFERENCE}/paf/include" "${PAF_REFERENCE}/paf/sdk_wrapper")
+target_compile_options(vud_native PRIVATE -O2 -mword-relocations "$<$<COMPILE_LANGUAGE:CXX>:-fshort-wchar;-include;limits;-fno-rtti;-fno-exceptions;-fno-threadsafe-statics>")
+target_link_options(vud_native PRIVATE -Wl,-q -Wl,--no-wchar-size-warning -Wl,--defsym=__sce_headroom=0x10000)
+target_link_libraries(vud_native PRIVATE ScePaf_stub SceCommonGuiDialog_stub SceSysmodule_stub SceLibKernel_stub SceKernelThreadMgr_stub SceAppUtil_stub SceAppMgr_stub ScePromoterUtil_stub ScePower_stub SceCommonDialog_stub SceCtrl_stub SceTouch_stub SceIofilemgr_stub SceGxm_stub SceDisplay_stub SceMotion_stub SceCamera_stub SceAudio_stub SceRtc_stub SceFios2_stub SceProcessmgr_stub SceNet_stub SceNetCtl_stub ${ARCHIVE_STATIC_LIBRARIES} ${CURL_STATIC_LIBRARIES} z pthread c m)
+set(VITA_MAKE_FSELF_FLAGS "${VITA_MAKE_FSELF_FLAGS} -a 0x2808000000000000")
+vita_create_self(eboot.bin vud_native UNSAFE)
+set(VUD_CA_BUNDLE "/etc/ssl/certs/ca-certificates.crt" CACHE FILEPATH "CA bundle")
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets")
+configure_file("${VUD_CA_BUNDLE}" "${CMAKE_CURRENT_SOURCE_DIR}/assets/ca-bundle.crt" COPYONLY)
+include("${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/lite.cmake")
+set(LIVEAREA "${CMAKE_CURRENT_SOURCE_DIR}/livearea")
+set(VUD_OPENSSL3_LICENSE "" CACHE FILEPATH "OpenSSL 3 license for private migration")
+set(VUD_CURL_LICENSE "" CACHE FILEPATH "libcurl license for private migration")
+set(VUD_TLS_NOTICES "")
+if(VUD_OPENSSL3_LICENSE AND VUD_CURL_LICENSE)
+ if(NOT EXISTS "${VUD_OPENSSL3_LICENSE}" OR NOT EXISTS "${VUD_CURL_LICENSE}")
+  message(FATAL_ERROR "Missing TLS notices")
+ endif()
+ list(APPEND VUD_TLS_NOTICES FILE "${VUD_OPENSSL3_LICENSE}" resource/OpenSSL-LICENSE.txt FILE "${VUD_CURL_LICENSE}" resource/curl-LICENSE.txt)
+endif()
+
+vita_create_vpk(VUD09-1.0.vpk PSDNP0001 eboot.bin VERSION "01.00" NAME "VUD09"
+ FILE "${LIVEAREA}/icon0.png" sce_sys/icon0.png
+ FILE "${LIVEAREA}/pic0.png" sce_sys/pic0.png
+ FILE "${LIVEAREA}/bg0.png" sce_sys/livearea/contents/bg0.png
+ FILE "${LIVEAREA}/frame1.png" sce_sys/livearea/contents/frame1.png
+ FILE "${LIVEAREA}/template.xml" sce_sys/livearea/contents/template.xml
+ FILE "${rco}" resource/vud_native.rco FILE "${CMAKE_CURRENT_SOURCE_DIR}/assets/lite.crt" assets/ca-bundle.crt FILE "${PAF_REFERENCE}/LICENSE" resource/FileManager-LICENSE.txt FILE "${CMAKE_CURRENT_SOURCE_DIR}/VitaArchive-LICENSE.txt" resource/VitaArchive-LICENSE.txt FILE "${CMAKE_CURRENT_SOURCE_DIR}/libarchive-COPYING.txt" resource/libarchive-COPYING.txt FILE "${CMAKE_CURRENT_SOURCE_DIR}/quirc/LICENSE" resource/quirc-LICENSE.txt FILE "${CMAKE_CURRENT_SOURCE_DIR}/stb_image-LICENSE.txt" resource/stb_image-LICENSE.txt ${VUD_TLS_NOTICES})
+

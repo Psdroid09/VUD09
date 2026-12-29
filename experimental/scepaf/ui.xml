@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resource version="0.1" type="normal" id="vud_native"><pagetable><page id="page_vud">
+<plane id="vud_background" style="_common_default_style_plane" texture="tex_vud_waves"><layout_hint size="960, 544" pos="0, 0"/></plane>
+<plane id="vud_theme_1" style="_common_default_style_plane" texture="tex_theme_1"><layout_hint size="960, 544" pos="0, 0"/></plane>
+<plane id="vud_theme_2" style="_common_default_style_plane" texture="tex_theme_2"><layout_hint size="960, 544" pos="0, 0"/></plane>
+<plane id="vud_theme_3" style="_common_default_style_plane" texture="tex_theme_3"><layout_hint size="960, 544" pos="0, 0"/></plane>
+<plane id="vud_theme_4" style="_common_default_style_plane" texture="tex_theme_4"><layout_hint size="960, 544" pos="0, 0"/></plane>
+<plane id="vud_sidebar" style="_common_default_style_plane" texture="tex_vud_sidebar"><layout_hint size="170, 544" pos="-395, 0"/></plane>
+<plane id="vud_brand_bg" style="_common_default_style_plane" texture="tex_vud_brand"><layout_hint size="170, 152" pos="-395, 196"/></plane>
+<plane id="vud_brand_icon" style="_common_default_style_plane" texture="tex_vud_brand_icon"><layout_hint size="40, 40" pos="-395, 240"/></plane>
+<text id="vud_title_text" style="vud_brand_text"><layout_hint size="154, 27" pos="-395, 200.5"/></text>
+<text id="vud_title_second" style="vud_brand_text"><layout_hint size="154, 27" pos="-395, 175.5"/></text>
+<text id="vud_version" style="vud_center" ><layout_hint size="130, 25" pos="-395, 142.5"/></text>
+<text id="vud_device" style="vud_device_style" ><layout_hint size="337, 31" pos="296.5, 251.5"/></text>
+<plane id="vud_selected_tab" style="_common_default_style_plane" texture="tex_vud_selected"><layout_hint size="150, 44" pos="-395, 77"/></plane>
+<button id="tab_downloads" style="vud_nav" ><layout_hint size="150, 42" pos="-395, 78"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_nav_downloads" style="_common_default_style_plane" texture="tex_vud_downloads"><layout_hint size="24, 24" pos="-449, 77"/></plane>
+<button id="tab_queue" style="vud_nav" ><layout_hint size="150, 42" pos="-395, 34"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_nav_queue" style="_common_default_style_plane" texture="tex_vud_queue"><layout_hint size="24, 24" pos="-449, 33"/></plane>
+<button id="tab_files" style="vud_nav" ><layout_hint size="150, 42" pos="-395, -10"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_nav_files" style="_common_default_style_plane" texture="tex_vud_files"><layout_hint size="24, 24" pos="-449, -11"/></plane>
+<button id="tab_favorites" style="vud_nav" ><layout_hint size="150, 42" pos="-395, -10"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_nav_favorites" style="_common_default_style_plane" texture="tex_vud_favorites"><layout_hint size="24, 24" pos="-449, -11"/></plane>
+<button id="tab_settings" style="vud_nav" ><layout_hint size="150, 42" pos="-395, -54"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_nav_settings" style="_common_default_style_plane" texture="tex_vud_settings"><layout_hint size="24, 24" pos="-449, -55"/></plane>
+<text id="vud_credit" style="vud_center" ><layout_hint size="154, 33" pos="-395, -241.5"/></text>
+<plane id="vud_brand_pad_triangle" style="_common_default_style_plane" texture="tex_vud_ps_triangle"><layout_hint size="23, 23" pos="-439.5, -194.5"/></plane>
+<plane id="vud_brand_pad_circle" style="_common_default_style_plane" texture="tex_vud_ps_circle"><layout_hint size="23, 23" pos="-410.5, -194.5"/></plane>
+<plane id="vud_brand_pad_cross" style="_common_default_style_plane" texture="tex_vud_ps_cross"><layout_hint size="23, 23" pos="-381.5, -194.5"/></plane>
+<plane id="vud_brand_pad_square" style="_common_default_style_plane" texture="tex_vud_ps_square"><layout_hint size="23, 23" pos="-352.5, -194.5"/></plane>
+<text_box id="vud_url" style="vud_input" auto_scroll="1" ime_type="0" edit_mode="1" paste_mode="1" edit_auto_transition_mode="0"><layout_hint size="548, 46" pos="-16, 199"/><focus_hint enable="0" focus_shape="0"/></text_box>
+<text id="vud_url_placeholder" style="vud_small"><layout_hint size="512, 44" pos="-20, 199"/></text>
+<button id="vud_add" style="vud_add_btn" ><layout_hint size="58, 46" pos="293, 199"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_qr" style="vud_tab" ><layout_hint size="56, 46" pos="355, 199"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_favorite" style="vud_tab" ><layout_hint size="56, 46" pos="417, 199"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_plus_icon" style="_common_default_style_plane" texture="tex_url_plus"><layout_hint size="25, 25" pos="293, 199"/></plane>
+<plane id="vud_qr_icon" style="_common_default_style_plane" texture="tex_url_qr"><layout_hint size="28, 28" pos="355, 199"/></plane>
+<plane id="vud_favorite_icon" style="_common_default_style_plane" texture="tex_vud_favorites"><layout_hint size="28, 28" pos="417, 199"/></plane>
+<text id="vud_section" style="vud_heading" ><layout_hint size="530, 30" pos="-23, 149"/></text>
+<button id="vud_direct" style="vud_tab"><layout_hint size="210, 34" pos="337,149"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_active_border" style="_common_default_style_plane" texture="tex_vud_transparent"><layout_hint size="1, 1" pos="86, 70"/></plane>
+<plane id="vud_active_card" style="_common_default_style_plane" texture="tex_vud_transparent"><layout_hint size="752, 110" pos="86, 70"/></plane>
+<plane id="vud_file_picture" style="_common_default_style_plane" texture="tex_vud_file"><layout_hint size="55, 61" pos="-245.5, 72.5"/></plane>
+<plane id="vud_folder_picture" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="55, 55" pos="-245.5, 72.5"/></plane>
+<text id="vud_file_icon" style="vud_center" ><layout_hint size="45, 20" pos="-245.5, 51"/></text>
+<text id="vud_filename" style="vud_heading" ><layout_hint size="472, 28" pos="37, 107"/></text>
+<text id="vud_provider" style="vud_small" ><layout_hint size="470, 22" pos="36, 82"/></text>
+<plane id="vud_track" style="vud_track_style" ><layout_hint size="425, 8" pos="13.5, 64"/></plane>
+<plane id="vud_fill" style="vud_accent" ><layout_hint size="1, 8" pos="-198.5, 64"/></plane>
+<text id="vud_percent" style="vud_heading" ><layout_hint size="65, 28" pos="268.5, 64"/></text>
+<text id="vud_detail" style="vud_small" ><layout_hint size="490, 27" pos="46, 39.5"/></text>
+<button id="vud_action" style="vud_primary" ><layout_hint size="65, 55" pos="349.5, 70.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_action_play_icon" style="_common_default_style_plane" texture="tex_action_play"><layout_hint size="29, 29" pos="349.5, 70.5"/></plane>
+<plane id="vud_action_pause_icon" style="_common_default_style_plane" texture="tex_action_pause"><layout_hint size="29, 29" pos="349.5, 70.5"/></plane>
+<button id="vud_cancel" style="vud_cancel_btn" ><layout_hint size="55, 55" pos="420.5, 70.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<text id="vud_gh_context" style="vud_heading"><layout_hint size="750, 36" pos="87, 199"/></text>
+<button id="vud_fav_links" style="vud_tab"><layout_hint size="138, 39" pos="-219, 153"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_fav_github" style="vud_tab"><layout_hint size="138, 39" pos="-71, 153"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_gh_back" style="vud_tab"><layout_hint size="116, 39" pos="78, 153"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_gh_prev" style="vud_tab"><layout_hint size="110, 39" pos="210, 153"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_gh_next" style="vud_tab"><layout_hint size="134, 39" pos="344, 153"/><focus_hint enable="0" focus_shape="0"/></button>
+<text id="vud_queue_title" style="vud_heading" ><layout_hint size="750, 30" pos="87, -13"/></text>
+<plane id="vud_select_mark0" style="vud_accent"><layout_hint size="3, 30" pos="-290, -57.5"/></plane>
+<plane id="vud_row0" style="_common_default_style_plane" texture="tex_vud_transparent"><layout_hint size="752, 49" pos="86, -57.5"/></plane>
+<plane id="vud_row_icon0" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="30, 30" pos="-258, -57"/></plane>
+<button id="vud_row_name0" style="vud_row_text"><layout_hint size="480, 25" pos="10, -46.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<text id="vud_row_info0" style="vud_small" ><layout_hint size="475, 20" pos="7.5, -68"/></text>
+<button id="vud_move0" style="vud_tab" ><layout_hint size="53, 39" pos="289.5, -57.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_play0" style="vud_primary" ><layout_hint size="53, 39" pos="353.5, -57.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_remove0" style="vud_tab" ><layout_hint size="56, 39" pos="419, -57.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_select_mark1" style="vud_accent"><layout_hint size="3, 30" pos="-290, -111.5"/></plane>
+<plane id="vud_row1" style="_common_default_style_plane" texture="tex_vud_transparent"><layout_hint size="752, 49" pos="86, -111.5"/></plane>
+<plane id="vud_row_icon1" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="30, 30" pos="-258, -111"/></plane>
+<button id="vud_row_name1" style="vud_row_text"><layout_hint size="480, 25" pos="10, -100.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<text id="vud_row_info1" style="vud_small" ><layout_hint size="475, 20" pos="7.5, -122"/></text>
+<button id="vud_move1" style="vud_tab" ><layout_hint size="53, 39" pos="289.5, -111.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_play1" style="vud_primary" ><layout_hint size="53, 39" pos="353.5, -111.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_remove1" style="vud_tab" ><layout_hint size="56, 39" pos="419, -111.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_select_mark2" style="vud_accent"><layout_hint size="3, 30" pos="-290, -165.5"/></plane>
+<plane id="vud_row2" style="_common_default_style_plane" texture="tex_vud_transparent"><layout_hint size="752, 49" pos="86, -165.5"/></plane>
+<plane id="vud_row_icon2" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="30, 30" pos="-258, -165"/></plane>
+<button id="vud_row_name2" style="vud_row_text"><layout_hint size="480, 25" pos="10, -154.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<text id="vud_row_info2" style="vud_small" ><layout_hint size="475, 20" pos="7.5, -176"/></text>
+<button id="vud_move2" style="vud_tab" ><layout_hint size="53, 39" pos="289.5, -165.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_play2" style="vud_primary" ><layout_hint size="53, 39" pos="353.5, -165.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_remove2" style="vud_tab" ><layout_hint size="56, 39" pos="419, -165.5"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_footer_bg" style="_common_default_style_plane" texture="tex_vud_transparent"><layout_hint size="752, 44" pos="86, -239"/></plane>
+<text id="vud_footer" style="vud_footer_style"><layout_hint size="1, 1" pos="86, -239"/></text>
+<plane id="vud_hint_icon_cross" style="_common_default_style_plane" texture="tex_vud_ps_cross"><layout_hint size="24, 24" pos="-274, -239"/></plane>
+<text id="vud_hint_text_cross" style="vud_hint_text"><layout_hint size="130, 36" pos="-192, -239"/></text>
+<plane id="vud_hint_icon_circle" style="_common_default_style_plane" texture="tex_vud_ps_circle"><layout_hint size="24, 24" pos="-154, -239"/></plane>
+<text id="vud_hint_text_circle" style="vud_hint_text"><layout_hint size="130, 36" pos="-72, -239"/></text>
+<plane id="vud_hint_icon_square" style="_common_default_style_plane" texture="tex_vud_ps_square"><layout_hint size="24, 24" pos="-34, -239"/></plane>
+<text id="vud_hint_text_square" style="vud_hint_text"><layout_hint size="130, 36" pos="48, -239"/></text>
+<plane id="vud_hint_icon_triangle" style="_common_default_style_plane" texture="tex_vud_ps_triangle"><layout_hint size="24, 24" pos="86, -239"/></plane>
+<text id="vud_hint_text_triangle" style="vud_hint_text"><layout_hint size="130, 36" pos="168, -239"/></text>
+<plane id="vud_hint_icon_vertical" style="_common_default_style_plane" texture="tex_vud_ps_vertical"><layout_hint size="24, 24" pos="206, -239"/></plane>
+<text id="vud_hint_text_vertical" style="vud_hint_text"><layout_hint size="130, 36" pos="288, -239"/></text>
+<plane id="vud_hint_icon_horizontal" style="_common_default_style_plane" texture="tex_vud_ps_horizontal"><layout_hint size="24, 24" pos="326, -239"/></plane>
+<text id="vud_hint_text_horizontal" style="vud_hint_text"><layout_hint size="130, 36" pos="408, -239"/></text>
+<text id="vud_notice" style="vud_small" ><layout_hint size="750, 22" pos="87, -204"/></text>
+<text id="vud_servers_title" style="vud_heading"><layout_hint size="750, 30" pos="87, -13"/></text>
+<text id="vud_folder_heading" style="vud_heading"><layout_hint size="750, 34" pos="87, 207"/></text>
+<text id="vud_folder_path" style="vud_small"><layout_hint size="750, 27" pos="87, 173.5"/></text>
+<button id="vud_folder_all" style="vud_tab"><layout_hint size="244, 44" pos="-166, 135"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_folder_enqueue" style="vud_tab"><layout_hint size="230, 44" pos="82, 135"/><focus_hint enable="0" focus_shape="0"/></button>
+<button id="vud_folder_back" style="vud_tab"><layout_hint size="240, 44" pos="328, 135"/><focus_hint enable="0" focus_shape="0"/></button>
+
+
+
+
+
+
+
+
+<plane id="srv_drive" style="_common_default_style_plane" texture="tex_srv_drive"><layout_hint size="40, 40" pos="-260, -64"/></plane>
+<text id="vud_server_drive" style="vud_text"><layout_hint size="184, 26" pos="-136, -53"/></text>
+<text id="info_drive" style="vud_small"><layout_hint size="184, 22" pos="-136, -77"/></text>
+<plane id="srv_media" style="_common_default_style_plane" texture="tex_srv_media"><layout_hint size="40, 40" pos="-10, -64"/></plane>
+<text id="vud_server_media" style="vud_text"><layout_hint size="184, 26" pos="114, -53"/></text>
+<text id="info_media" style="vud_small"><layout_hint size="184, 22" pos="114, -77"/></text>
+<plane id="srv_github" style="_common_default_style_plane" texture="tex_srv_github"><layout_hint size="40, 40" pos="240, -64"/></plane>
+<text id="vud_server_github" style="vud_text"><layout_hint size="184, 26" pos="364, -53"/></text>
+<text id="info_github" style="vud_small"><layout_hint size="184, 22" pos="364, -77"/></text>
+<plane id="srv_archive" style="_common_default_style_plane" texture="tex_srv_archive"><layout_hint size="40, 40" pos="-260, -135"/></plane>
+<text id="vud_server_archive" style="vud_text"><layout_hint size="184, 26" pos="-136, -124"/></text>
+<text id="info_archive" style="vud_small"><layout_hint size="184, 22" pos="-136, -148"/></text>
+<plane id="srv_gofile" style="_common_default_style_plane" texture="tex_srv_gofile"><layout_hint size="40, 40" pos="-10, -135"/></plane>
+<text id="vud_server_gofile" style="vud_text"><layout_hint size="184, 26" pos="114, -124"/></text>
+<text id="info_gofile" style="vud_small"><layout_hint size="184, 22" pos="114, -148"/></text>
+<plane id="srv_http" style="_common_default_style_plane" texture="tex_srv_http"><layout_hint size="40, 40" pos="240, -135"/></plane>
+<text id="vud_server_http" style="vud_text"><layout_hint size="184, 26" pos="364, -124"/></text>
+<text id="info_http" style="vud_small"><layout_hint size="184, 22" pos="364, -148"/></text>
+
+<plane id="vud_server_header0" style="_common_default_style_plane" texture="tex_srv_drive"><layout_hint size="42, 42" pos="-258, 207"/></plane>
+<plane id="vud_server_header1" style="_common_default_style_plane" texture="tex_srv_media"><layout_hint size="42, 42" pos="-258, 207"/></plane>
+<plane id="vud_server_header2" style="_common_default_style_plane" texture="tex_srv_github"><layout_hint size="42, 42" pos="-258, 207"/></plane>
+<plane id="vud_server_header3" style="_common_default_style_plane" texture="tex_srv_archive"><layout_hint size="42, 42" pos="-258, 207"/></plane>
+<plane id="vud_server_header4" style="_common_default_style_plane" texture="tex_srv_gofile"><layout_hint size="42, 42" pos="-258, 207"/></plane>
+<plane id="vud_server_header5" style="_common_default_style_plane" texture="tex_srv_http"><layout_hint size="42, 42" pos="-258, 207"/></plane>
+<text id="vud_server_title" style="vud_heading"><layout_hint size="660, 32" pos="113, 215"/></text>
+<text id="vud_server_subtitle" style="vud_small"><layout_hint size="660, 23" pos="113, 188"/></text>
+<text id="vud_server_profiles" style="vud_center"><layout_hint size="170, 32" pos="-155, 151"/></text>
+<text id="vud_server_history" style="vud_center"><layout_hint size="170, 32" pos="28, 151"/></text>
+<plane id="vud_server_underline" style="vud_accent"><layout_hint size="145, 3" pos="-155, 132"/></plane>
+<text id="vud_server_empty" style="vud_text"><layout_hint size="700, 40" pos="87, 0"/></text>
+<text id="vud_server_lr" style="vud_small"><layout_hint size="190, 30" pos="211, 151"/></text>
+<plane id="vud_srv_file0" style="_common_default_style_plane" texture="tex_vud_file"><layout_hint size="30, 32" pos="-258, 102"/></plane>
+<plane id="vud_srv_folder0" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="30, 32" pos="-258, 102"/></plane>
+<plane id="vud_srv_repo0" style="_common_default_style_plane" texture="tex_srv_github"><layout_hint size="30, 32" pos="-258, 102"/></plane>
+<plane id="vud_srv_profile0" style="_common_default_style_plane" texture="tex_vud_profile"><layout_hint size="30, 32" pos="-258, 102"/></plane>
+<plane id="vud_srv_avatar0" style="_common_default_style_plane" texture="tex_avatar0"><layout_hint size="44,44" pos="-258,102"/></plane>
+<plane id="vud_srv_release0" style="_common_default_style_plane" texture="tex_vud_downloads"><layout_hint size="30, 32" pos="-258, 102"/></plane>
+<text id="vud_srv_name0" style="vud_text"><layout_hint size="660, 27" pos="112, 112"/></text>
+<text id="vud_srv_info0" style="vud_small"><layout_hint size="660, 22" pos="112, 90"/></text>
+<plane id="vud_srv_file1" style="_common_default_style_plane" texture="tex_vud_file"><layout_hint size="30, 32" pos="-258, 38"/></plane>
+<plane id="vud_srv_folder1" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="30, 32" pos="-258, 38"/></plane>
+<plane id="vud_srv_repo1" style="_common_default_style_plane" texture="tex_srv_github"><layout_hint size="30, 32" pos="-258, 38"/></plane>
+<plane id="vud_srv_profile1" style="_common_default_style_plane" texture="tex_vud_profile"><layout_hint size="30, 32" pos="-258, 38"/></plane>
+<plane id="vud_srv_avatar1" style="_common_default_style_plane" texture="tex_avatar1"><layout_hint size="44,44" pos="-258,38"/></plane>
+<plane id="vud_srv_release1" style="_common_default_style_plane" texture="tex_vud_downloads"><layout_hint size="30, 32" pos="-258, 38"/></plane>
+<text id="vud_srv_name1" style="vud_text"><layout_hint size="660, 27" pos="112, 48"/></text>
+<text id="vud_srv_info1" style="vud_small"><layout_hint size="660, 22" pos="112, 26"/></text>
+<plane id="vud_srv_file2" style="_common_default_style_plane" texture="tex_vud_file"><layout_hint size="30, 32" pos="-258, -26"/></plane>
+<plane id="vud_srv_folder2" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="30, 32" pos="-258, -26"/></plane>
+<plane id="vud_srv_repo2" style="_common_default_style_plane" texture="tex_srv_github"><layout_hint size="30, 32" pos="-258, -26"/></plane>
+<plane id="vud_srv_profile2" style="_common_default_style_plane" texture="tex_vud_profile"><layout_hint size="30, 32" pos="-258, -26"/></plane>
+<plane id="vud_srv_avatar2" style="_common_default_style_plane" texture="tex_avatar2"><layout_hint size="44,44" pos="-258,-26"/></plane>
+<plane id="vud_srv_release2" style="_common_default_style_plane" texture="tex_vud_downloads"><layout_hint size="30, 32" pos="-258, -26"/></plane>
+<text id="vud_srv_name2" style="vud_text"><layout_hint size="660, 27" pos="112, -16"/></text>
+<text id="vud_srv_info2" style="vud_small"><layout_hint size="660, 22" pos="112, -38"/></text>
+<plane id="vud_srv_file3" style="_common_default_style_plane" texture="tex_vud_file"><layout_hint size="30, 32" pos="-258, -90"/></plane>
+<plane id="vud_srv_folder3" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="30, 32" pos="-258, -90"/></plane>
+<plane id="vud_srv_repo3" style="_common_default_style_plane" texture="tex_srv_github"><layout_hint size="30, 32" pos="-258, -90"/></plane>
+<plane id="vud_srv_profile3" style="_common_default_style_plane" texture="tex_vud_profile"><layout_hint size="30, 32" pos="-258, -90"/></plane>
+<plane id="vud_srv_avatar3" style="_common_default_style_plane" texture="tex_avatar3"><layout_hint size="44,44" pos="-258,-90"/></plane>
+<plane id="vud_srv_release3" style="_common_default_style_plane" texture="tex_vud_downloads"><layout_hint size="30, 32" pos="-258, -90"/></plane>
+<text id="vud_srv_name3" style="vud_text"><layout_hint size="660, 27" pos="112, -80"/></text>
+<text id="vud_srv_info3" style="vud_small"><layout_hint size="660, 22" pos="112, -102"/></text>
+<plane id="vud_srv_file4" style="_common_default_style_plane" texture="tex_vud_file"><layout_hint size="30, 32" pos="-258, -154"/></plane>
+<plane id="vud_srv_folder4" style="_common_default_style_plane" texture="tex_vud_folder"><layout_hint size="30, 32" pos="-258, -154"/></plane>
+<plane id="vud_srv_repo4" style="_common_default_style_plane" texture="tex_srv_github"><layout_hint size="30, 32" pos="-258, -154"/></plane>
+<plane id="vud_srv_profile4" style="_common_default_style_plane" texture="tex_vud_profile"><layout_hint size="30, 32" pos="-258, -154"/></plane>
+<plane id="vud_srv_avatar4" style="_common_default_style_plane" texture="tex_avatar4"><layout_hint size="44,44" pos="-258,-154"/></plane>
+<plane id="vud_srv_release4" style="_common_default_style_plane" texture="tex_vud_downloads"><layout_hint size="30, 32" pos="-258, -154"/></plane>
+<text id="vud_srv_name4" style="vud_text"><layout_hint size="660, 27" pos="112, -144"/></text>
+<text id="vud_srv_info4" style="vud_small"><layout_hint size="660, 22" pos="112, -166"/></text>
+<button id="vud_server_search" style="vud_tab"><layout_hint size="110, 40" pos="392, 151"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_search_bg" style="vud_scan_dim"><layout_hint size="960,544" pos="0,0"/></plane>
+<text id="vud_search_title" style="vud_heading"><layout_hint size="700,36" pos="0,230"/></text>
+<text_box id="vud_server_edit" style="vud_input" auto_scroll="1" ime_type="0" edit_mode="1" paste_mode="1" edit_auto_transition_mode="0"><layout_hint size="720, 46" pos="0,174"/><focus_hint enable="0" focus_shape="0"/></text_box>
+<text id="vud_search_tip" style="vud_center"><layout_hint size="850,28" pos="0,122"/></text>
+<plane id="vud_scan_bg" style="vud_scan_dim"><layout_hint size="960, 544" pos="0,0"/></plane>
+<text id="vud_scan_title" style="vud_heading"><layout_hint size="600,40" pos="0,222"/></text>
+<plane id="vud_scan_preview" style="_common_default_style_plane" texture="tex_qr_preview"><layout_hint size="480,360" pos="0,14"/></plane>
+<text id="vud_scan_note" style="vud_center"><layout_hint size="910,26" pos="0,-183"/></text>
+<button id="vud_scan_cancel" style="vud_add_btn"><layout_hint size="190,44" pos="0,-228"/><focus_hint enable="0" focus_shape="0"/></button>
+
+<plane id="vud_qr_menu_bg" style="vud_scan_dim"><layout_hint size="960,544" pos="0,0"/></plane>
+<text id="vud_qr_menu_title" style="vud_title"><layout_hint size="700,44" pos="0,180"/></text>
+<plane id="vud_qr_menu_sel" style="_common_default_style_plane" texture="tex_vud_selected"><layout_hint size="570,64" pos="0,77"/></plane>
+<text id="vud_qr_scan_choice" style="vud_center"><layout_hint size="560,56" pos="0,77"/></text>
+<text id="vud_qr_wifi_choice" style="vud_center"><layout_hint size="560,56" pos="0,-2"/></text>
+<text id="vud_qr_menu_tip" style="vud_center"><layout_hint size="850,30" pos="0,-165"/></text>
+<plane id="vud_wifi_bg" style="vud_scan_dim"><layout_hint size="960,544" pos="0,0"/></plane>
+<text id="vud_wifi_title" style="vud_title"><layout_hint size="840,40" pos="0,222"/></text>
+<plane id="vud_wifi_qr" style="_common_default_style_plane" texture="tex_wifi_qr"><layout_hint size="264,264" pos="-240,22"/></plane>
+<text id="vud_wifi_help" style="vud_center"><layout_hint size="480,42" pos="174,132"/></text>
+<text id="vud_wifi_url" style="vud_heading"><layout_hint size="480,32" pos="174,80"/></text>
+<text id="vud_wifi_pin" style="vud_title"><layout_hint size="480,44" pos="174,25"/></text>
+<text id="vud_wifi_note" style="vud_center"><layout_hint size="480,32" pos="174,-38"/></text>
+<text id="vud_wifi_expiry" style="vud_center"><layout_hint size="480,32" pos="174,-78"/></text>
+<button id="vud_wifi_cancel" style="vud_add_btn"><layout_hint size="190,44" pos="0,-228"/><focus_hint enable="0" focus_shape="0"/></button>
+<plane id="vud_cancel_dialog_bg" style="vud_scan_dim"><layout_hint size="960,544" pos="0,0"/></plane>
+<text id="vud_cancel_dialog_title" style="vud_title"><layout_hint size="700,44" pos="0,180"/></text>
+<plane id="vud_cancel_dialog_sel" style="_common_default_style_plane" texture="tex_vud_selected"><layout_hint size="570,58" pos="0,90"/></plane>
+<text id="vud_cancel_keep" style="vud_center"><layout_hint size="560,54" pos="0,90"/></text>
+<text id="vud_cancel_delete" style="vud_center"><layout_hint size="560,54" pos="0,15"/></text>
+<text id="vud_cancel_back" style="vud_center"><layout_hint size="560,54" pos="0,-60"/></text>
+<text id="vud_cancel_dialog_tip" style="vud_center"><layout_hint size="900,30" pos="0,-158"/></text>
+<plane id="vud_sleep_black" style="_common_default_style_plane" texture="tex_sleep_black"><layout_hint size="960,544" pos="0,0"/></plane>
+</page></pagetable><styletable><style_plane color="0.025, 0.065, 0.20, 1" planeobj="vud_bg_obj" id="vud_bg"><planeobj id="vud_bg_obj"/></style_plane>
+<style_plane color="0.035, 0.10, 0.27, 1" planeobj="vud_dark_obj" id="vud_dark"><planeobj id="vud_dark_obj"/></style_plane>
+<style_plane color="0.06, 0.18, 0.40, 1" planeobj="vud_panel_obj" id="vud_panel"><planeobj id="vud_panel_obj"/></style_plane>
+<style_plane color="0.10, 0.73, 1, 1" planeobj="vud_accent_obj" id="vud_accent"><planeobj id="vud_accent_obj"/></style_plane>
+<style_plane color="0.28, 0.42, 0.64, 1" planeobj="vud_track_obj" id="vud_track_style"><planeobj id="vud_track_obj"/></style_plane><style_text textobj="vud_title_obj" id="vud_title"><textobj id="vud_title_obj" font_size="20" bold="1" align_x="0" align_y="1" ellipsis="1" font_color="1, 1, 1, 1"/></style_text><style_text textobj="vud_heading_obj" id="vud_heading"><textobj id="vud_heading_obj" font_size="22" bold="1" align_x="0" align_y="1" ellipsis="1" font_color="1, 1, 1, 1"/></style_text><style_text textobj="vud_text_obj" id="vud_text"><textobj id="vud_text_obj" font_size="18" bold="0" align_x="0" align_y="1" ellipsis="1" font_color="1, 1, 1, 1"/></style_text><style_text textobj="vud_small_obj" id="vud_small"><textobj id="vud_small_obj" font_size="15" bold="0" align_x="0" align_y="1" ellipsis="1" font_color="1, 1, 1, 1"/></style_text><style_button sound="_common_sound_button_enter" bottom_margin="3" right_margin="3" top_margin="3" left_margin="3" label_obj="vud_obj_text" bg_obj="vud_obj_plane" glow_obj="vud_obj_glow" id="vud_tab">
+      <planeobj texture0="tex_vud_transparent" id="vud_obj_plane"/>
+      <textobj color="1, 1, 1, 1" font_size="17" bold="1" ellipsis="1" align_y="1" align_x="3" id="vud_obj_text"/>
+      <planeobj texture0="tex_vud_transparent" id="vud_obj_glow"/>
+    </style_button><style_button sound="_common_sound_button_enter" bottom_margin="0" right_margin="0" top_margin="0" left_margin="0" label_obj="vud_row_text_obj" bg_obj="vud_row_text_bg" glow_obj="vud_row_text_glow" id="vud_row_text"><planeobj texture0="tex_vud_transparent" id="vud_row_text_bg"/><textobj font_size="18" bold="0" align_x="0" align_y="1" ellipsis="1" color="1, 1, 1, 1" id="vud_row_text_obj"/><planeobj texture0="tex_vud_transparent" id="vud_row_text_glow"/></style_button><style_text_box sound="_common_sound_text_box" glowobj="vud_input_glow" planeobj="vud_input_plane" top_margin="6" right_margin="12" left_margin="12" textobj="vud_input_text" id="vud_input"><textobj color="1, 1, 1, 1" word_wrap="0" font_size="17" ellipsis="1" id="vud_input_text"/><planeobj texture0="tex_vud_input" id="vud_input_plane"/><planeobj texture0="tex_vud_transparent" blend="2" id="vud_input_glow"/></style_text_box><style_text textobj="vud_brand_text_obj" id="vud_brand_text"><textobj id="vud_brand_text_obj" font_size="19" bold="1" align_x="1" align_y="1" font_color="1, 1, 1, 1"/></style_text><style_text textobj="vud_center_obj" id="vud_center"><textobj id="vud_center_obj" font_size="15" bold="1" align_x="1" align_y="1" font_color="1, 1, 1, 1"/></style_text><style_text textobj="vud_device_style_obj" id="vud_device_style"><textobj id="vud_device_style_obj" font_size="16" bold="0" align_x="2" align_y="1" font_color="1, 1, 1, 1"/></style_text><style_text textobj="vud_footer_style_obj" id="vud_footer_style"><textobj id="vud_footer_style_obj" font_size="14" bold="0" align_x="1" align_y="1" font_color="1, 1, 1, 1"/></style_text><style_button sound="_common_sound_button_enter" bottom_margin="3" right_margin="3" top_margin="3" left_margin="3" label_obj="vud_primary_obj_text" bg_obj="vud_primary_obj_plane" glow_obj="vud_primary_obj_glow" id="vud_primary">
+      <planeobj texture0="tex_vud_transparent" id="vud_primary_obj_plane"/>
+      <textobj color="0.24, 0.70, 1, 1" font_size="17" bold="1" ellipsis="1" align_y="1" align_x="3" id="vud_primary_obj_text"/>
+      <planeobj texture0="tex_vud_transparent" id="vud_primary_obj_glow"/>
+    </style_button><style_button sound="_common_sound_button_enter" bottom_margin="3" right_margin="3" top_margin="3" left_margin="36" label_obj="vud_nav_obj_text" bg_obj="vud_nav_obj_plane" glow_obj="vud_nav_obj_glow" id="vud_nav">
+      <planeobj texture0="tex_vud_transparent" id="vud_nav_obj_plane"/>
+      <textobj font_size="17" bold="1" ellipsis="1" align_y="1" align_x="0" id="vud_nav_obj_text"/>
+      <planeobj texture0="tex_vud_transparent" blend="2" id="vud_nav_obj_glow"/>
+    </style_button><style_text textobj="vud_hint_text_obj" id="vud_hint_text"><textobj id="vud_hint_text_obj" font_size="14" bold="0" align_x="0" align_y="1" ellipsis="1" font_color="1, 1, 1, 1"/></style_text><style_plane color="0.04, 0.72, 1, 0.19" planeobj="wash_obj" id="wash_style"><planeobj id="wash_obj"/></style_plane><style_plane color="0.025,0.045,0.08,0.98" planeobj="vud_scan_dim_obj" id="vud_scan_dim"><planeobj id="vud_scan_dim_obj"/></style_plane>
+<style_button sound="_common_sound_button_enter" bottom_margin="3" right_margin="3" top_margin="3" left_margin="3" label_obj="vud_add_text" bg_obj="vud_add_bg" glow_obj="vud_add_glow" id="vud_add_btn"><planeobj texture0="tex_vud_selected" id="vud_add_bg"/><textobj color="1,1,1,1" font_size="17" bold="1" align_y="1" align_x="3" id="vud_add_text"/><planeobj texture0="tex_vud_transparent" id="vud_add_glow"/></style_button>
+<style_button sound="_common_sound_button_enter" bottom_margin="3" right_margin="3" top_margin="3" left_margin="3" label_obj="vud_cancel_text" bg_obj="vud_cancel_bg" glow_obj="vud_cancel_glow" id="vud_cancel_btn"><planeobj texture0="tex_vud_transparent" id="vud_cancel_bg"/><textobj color="0.96,0.24,0.28,1" font_size="19" bold="1" align_y="1" align_x="3" id="vud_cancel_text"/><planeobj texture0="tex_vud_transparent" id="vud_cancel_glow"/></style_button>
+</styletable><texturetable><texture src="skin/waves.png" type="texture/png" id="tex_vud_waves"/><texture src="skin/sidebar.png" type="texture/png" id="tex_vud_sidebar"/><texture src="skin/brand.png" type="texture/png" id="tex_vud_brand"/><texture src="skin/brand_icon.png" type="texture/png" id="tex_vud_brand_icon"/><texture src="skin/pad.png" type="texture/png" id="tex_vud_pad"/><texture src="skin/button.png" type="texture/png" id="tex_vud_button"/><texture src="skin/selected.png" type="texture/png" id="tex_vud_selected"/><texture src="skin/card.png" type="texture/png" id="tex_vud_card"/><texture src="skin/row.png" type="texture/png" id="tex_vud_row"/><texture src="skin/input.png" type="texture/png" id="tex_vud_input"/><texture src="skin/transparent.png" type="texture/png" id="tex_vud_transparent"/><texture src="skin/downloads.png" type="texture/png" id="tex_vud_downloads"/><texture src="skin/queue.png" type="texture/png" id="tex_vud_queue"/><texture src="skin/files.png" type="texture/png" id="tex_vud_files"/><texture src="skin/favorites.png" type="texture/png" id="tex_vud_favorites"/><texture src="skin/settings.png" type="texture/png" id="tex_vud_settings"/><texture src="skin/file.png" type="texture/png" id="tex_vud_file"/><texture src="skin/folder.png" type="texture/png" id="tex_vud_folder"/><texture src="skin/ps_cross.png" type="texture/png" id="tex_vud_ps_cross"/><texture src="skin/ps_circle.png" type="texture/png" id="tex_vud_ps_circle"/><texture src="skin/ps_square.png" type="texture/png" id="tex_vud_ps_square"/><texture src="skin/ps_triangle.png" type="texture/png" id="tex_vud_ps_triangle"/><texture src="skin/ps_vertical.png" type="texture/png" id="tex_vud_ps_vertical"/><texture src="skin/ps_horizontal.png" type="texture/png" id="tex_vud_ps_horizontal"/><texture src="skin/srv_drive.png" type="texture/png" id="tex_srv_drive"/><texture src="skin/srv_media.png" type="texture/png" id="tex_srv_media"/><texture src="skin/srv_github.png" type="texture/png" id="tex_srv_github"/><texture src="skin/srv_archive.png" type="texture/png" id="tex_srv_archive"/><texture src="skin/srv_gofile.png" type="texture/png" id="tex_srv_gofile"/><texture src="skin/srv_http.png" type="texture/png" id="tex_srv_http"/><texture src="skin/profile.png" type="texture/png" id="tex_vud_profile"/><texture src="skin/blue_horizon.png" type="texture/png" id="tex_theme_1"/><texture src="skin/legacy_aurora.png" type="texture/png" id="tex_theme_2"/><texture src="skin/oled_sapphire.png" type="texture/png" id="tex_theme_3"/><texture src="skin/signature_legacy.png" type="texture/png" id="tex_theme_4"/><texture src="skin/url_plus.png" type="texture/png" id="tex_url_plus"/><texture src="skin/url_qr.png" type="texture/png" id="tex_url_qr"/><texture src="skin/qr_preview.png" type="texture/png" id="tex_qr_preview"/><texture src="skin/action_play.png" type="texture/png" id="tex_action_play"/><texture src="skin/action_pause.png" type="texture/png" id="tex_action_pause"/><texture src="skin/avatar0.png" type="texture/png" id="tex_avatar0"/><texture src="skin/avatar1.png" type="texture/png" id="tex_avatar1"/><texture src="skin/avatar2.png" type="texture/png" id="tex_avatar2"/><texture src="skin/avatar3.png" type="texture/png" id="tex_avatar3"/><texture src="skin/avatar4.png" type="texture/png" id="tex_avatar4"/><texture src="skin/wifi_qr.png" type="texture/png" id="tex_wifi_qr"/><texture src="skin/sleep_black.png" type="texture/png" id="tex_sleep_black"/></texturetable></resource>
+
